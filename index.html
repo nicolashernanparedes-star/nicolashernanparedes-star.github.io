@@ -89,7 +89,7 @@ nav .scroll a.on,nav .scroll a:hover{color:var(--ink);background:color-mix(in sr
 /* stats */
 .stats .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .stats div{border-top:2px solid var(--ink);padding-top:16px}
-.stats b{display:block;font:800 clamp(34px,4.4vw,56px)/1 Archivo,sans-serif;font-stretch:112%;color:var(--blue)}
+.stats b{display:block;font:800 clamp(26px,2.9vw,38px)/1.05 Archivo,sans-serif;font-stretch:112%;color:var(--blue);margin:6px 0 8px}@media(max-width:600px){.stats .in{grid-template-columns:minmax(0,1fr)!important;gap:14px}.stats div:last-child{grid-column:auto}}.stats small{font:600 12px/1 Inter,sans-serif;letter-spacing:.12em;color:var(--soft)}
 .stats span{font-size:15px;color:var(--soft)}
 
 /* project */
@@ -251,10 +251,10 @@ dialog a{color:#fff;font-size:14px;white-space:nowrap}
   </div>
 </header>
 
-<section class="stats band" style="padding-block:0 8px" data-tone="light"><div class="in">
-  <div class="rv"><b data-n="15" data-s=" días">15 días</b><span>entre cada entrega de modelos actualizados en obra</span></div>
-  <div class="rv" style="--d:1"><b data-n="360" data-s=" h">360 h</b><span>de práctica en modelación BIM</span></div>
-  <div class="rv" style="--d:2"><b>Semanal</b><span>reporte de avance y programación con el modelo</span></div>
+<section class="stats band" style="padding-block:0 8px" data-tone="light" aria-label="Lo que hago"><div class="in">
+  <div class="rv"><small>01</small><b>Modelación BIM</b><span>Revit · arquitectura, estructura y MEP</span></div>
+  <div class="rv" style="--d:1"><small>02</small><b>Coordinación</b><span>Modelo federado, RDI y fichas de coordinación</span></div>
+  <div class="rv" style="--d:2"><small>03</small><b>Control en obra</b><span>Cubicación de hormigón, avance y programación</span></div>
 </div></section>
 
 <section id="historia" class="story" data-tone="dark" aria-label="Del render al modelo">
