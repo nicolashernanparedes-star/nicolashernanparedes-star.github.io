@@ -76,6 +76,19 @@ nav .scroll a.on,nav .scroll a:hover{color:var(--ink);background:color-mix(in sr
 .m3 canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .m3l{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .m3l span{position:absolute;left:0;top:0;white-space:nowrap;background:#15181c;color:#fff;font:600 12.5px Inter,sans-serif;padding:4px 9px;border-radius:6px}
+.m3l .clb{all:unset;position:absolute;left:0;top:0;white-space:nowrap;background:#15181c;color:#fff;font:600 12.5px Inter,sans-serif;padding:5px 10px;border-radius:6px;pointer-events:auto;cursor:pointer}
+.m3l .clb[hidden]{display:none}.m3l .clb:hover{background:#2448ff}.m3l .clb:focus-visible{outline:3px solid #8ea2ff;outline-offset:2px}
+.cnote{position:absolute;top:12px;right:12px;width:min(320px,48%);max-height:calc(100% - 24px);overflow:auto;background:#fff;color:#15181c;border:1px solid #d9d8d2;border-radius:12px;box-shadow:0 12px 32px #15181c26;padding:16px 16px 14px;font-size:13.5px;line-height:1.45;cursor:auto;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s;pointer-events:none}
+.cnote.on{opacity:1;transform:none;pointer-events:auto}
+.cnote small{display:block;font:700 11px/1 Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#d61442;margin-bottom:6px}
+.cnote h4{font:800 17px/1.15 Archivo,sans-serif;font-stretch:112%;margin:0 0 10px}
+.cnote dl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:0 0 10px}.cnote dt{color:#5b616b}.cnote dd{margin:0;font-weight:600}
+.cnote p{margin:0 0 8px;color:#3a3f46}.cnote p b{color:#15181c}
+.cnote .sw{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;vertical-align:0}
+.cnote button{all:unset;cursor:pointer;margin-top:4px;font-weight:700;font-size:13px;padding:7px 12px;border-radius:8px;background:#15181c;color:#fff}
+.cnote button:focus-visible{outline:3px solid #2448ff;outline-offset:2px}
+.m3.scope .hint{opacity:0}
+@media(max-width:600px){.cnote{top:auto;bottom:8px;left:8px;right:8px;width:auto;max-height:47%;font-size:13px;padding:12px}}
 .hint{position:absolute;left:12px;bottom:10px;font-size:13px;color:#5b616b;pointer-events:none;margin:0}
 .nog{display:none;margin:0;position:absolute;inset:40% 0 auto;text-align:center;font-weight:600}
 .m3.nogl .nog{display:block}
@@ -241,7 +254,7 @@ dialog a{color:#fff;font-size:14px;white-space:nowrap}
       <div class="btns rv" style="--d:5"><a class="btn" href="#trabajos">Ver mi trabajo</a><a class="btn o" href="https://www.linkedin.com/in/nicol%C3%A1s-paredes-ingenier%C3%ADa-en-construcci%C3%B3n/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
     </div>
     <div class="viewer rv" style="--d:2">
-      <div class="m3" id="m3" role="img" aria-label="Modelo BIM en 3D de un edificio de cuatro pisos con muro cortina, estructura de hormigón y sistemas MEP coloreados según el código de colores del plan BIM"><div class="m3l" id="m3l" aria-hidden="true"></div><p class="hint" id="hint">Arrastra para girar · rueda para zoom · clic derecho para mover</p><p class="nog">El modelo 3D necesita un navegador con WebGL.</p></div>
+      <div class="m3" id="m3" role="region" aria-label="Modelo BIM en 3D de un edificio de cuatro pisos con muro cortina, estructura de hormigón y sistemas MEP coloreados según el código de colores del plan BIM"><div class="m3l" id="m3l"></div><div class="cnote" id="cnote" role="dialog" aria-label="Detalle de la interferencia" aria-hidden="true"><small>Interferencia 01 · Piso 2</small><h4>Climatización × Estructura</h4><dl><dt>Especialidad</dt><dd><span class="sw" style="background:#e61e64"></span>CLI/INY · Inyección de aire</dd><dt>Choca con</dt><dd><span class="sw" style="background:#9da1a8"></span>EST · Viga de hormigón</dd><dt>Elementos</dt><dd>Ramal 500×300 mm · viga 400×600 mm</dd><dt>Ubicación</dt><dd>Piso 2 (N +3,60), viga del eje central</dd></dl><p><b>Qué pasa:</b> el ramal de inyección se extiende hacia el sector posterior a +2,62 m sobre el piso. Su borde superior (+2,92 m) queda 17 cm por sobre el fondo de la viga (+2,75 m), por lo que atraviesa la viga.</p><p><b>Propuesta:</b> bajar el ramal bajo el fondo de viga (borde superior ≤ +2,70 m) o evaluar una pasada con el calculista. Se emite RDI a la especialidad de clima.</p><button type="button" id="cclose">Volver al modelo</button></div><p class="hint" id="hint">Arrastra para girar · rueda para zoom · clic derecho para mover</p><p class="nog">El modelo 3D necesita un navegador con WebGL.</p></div>
       <div class="leg">
         <div class="tg main" id="layers" role="group" aria-label="Especialidades">
           <button type="button" data-l="arq" aria-pressed="true"><i style="background:#8fc6ef"></i>Arquitectura</button>
@@ -408,7 +421,7 @@ const makeModel=(host,wireCol)=>{
   for(let f=0;f<=NF;f++)box('est',-.5,-.5,f*FH-.25,W+1,D+1,.25,0xc4c7cc);
   for(let f=0;f<NF;f++){const top=(f+1)*FH-.25;
     for(const x of XS)for(const y of YS)box('est',x-.25,y-.25,f*FH,.5,.5,FH-.25,0xa9adb4);
-    for(const y of YS)box('est',-.25,y-.2,top-.6,W+.5,.4,.6,0x9da1a8);
+    for(const y of YS){const m=box('est',-.25,y-.2,top-.6,W+.5,.4,.6,0x9da1a8);if(f===1&&y===7)m.userData.clash=1}
     for(const x of XS)box('est',x-.2,-.25,top-.6,.4,D+.5,.6,0x9da1a8);
     box('arq',16.6,9.4,f*FH,4.6,4.2,FH-.25,0xd8d6cf);
   }
@@ -437,7 +450,7 @@ const makeModel=(host,wireCol)=>{
     duct('CLI/INY',1,3,DT-.4,22,1.1,.4);
     for(const x of[3.5,19.5]){duct('CLI/INY',x,1.4,DT-.35,.5,1.6,.3);if(!(f===1&&x>19))duct('CLI/INY',x,4.1,DT-.35,.5,2.2,.3)}
     /* único caso no coordinado (piso 2): el ramal se extiende al sector posterior a cota más alta y topa la viga del eje y=7 */
-    if(f===1)duct('CLI/INY',19.5,4.1,b+2.62,.5,4.1,.3);
+    if(f===1)duct('CLI/INY',19.5,4.1,b+2.62,.5,4.1,.3).userData.clash=1;
     duct('CLI/INY',8.5,1.4,DT-.35,.5,1.6,.3);
     for(const[x,y]of[[3.45,1.1],[19.45,1.1],[3.45,6],[19.45,6],[8.45,1.1]])box('CLI/INY',x,y,CZ+.04,.6,.6,.12,col('CLI/INY'),1,.32,false);
     /* retorno */
@@ -476,20 +489,55 @@ const hero=()=>{
   const cp=new T.Vector3(19.75,FH+2.8,7);
   const mk=new T.Mesh(new T.SphereGeometry(.38,20,14),new T.MeshBasicMaterial({color:0xff1446,depthTest:false,transparent:true}));mk.renderOrder=10;mk.position.copy(cp);root.add(mk);
   const ring=new T.Mesh(new T.RingGeometry(.45,.56,32),new T.MeshBasicMaterial({color:0xff1446,depthTest:false,transparent:true,side:T.DoubleSide}));ring.renderOrder=10;ring.position.copy(cp);root.add(ring);
-  const lbl=document.createElement('span');lbl.textContent='Interferencia CLI/INY × viga → RDI';lblBox.append(lbl);
+  const lbl=document.createElement('button');lbl.type='button';lbl.className='clb';lbl.textContent='Interferencia CLI/INY × viga → RDI';lbl.setAttribute('aria-label','Ver interferencia CLI/INY con viga');lblBox.append(lbl);
   const hk=host.clientWidth<600?1.5:1,home=new T.Vector3(38*hk,5*hk,37*hk);cam.position.copy(home);
   const ctl=new T.OrbitControls(cam,R.domElement);
   ctl.target.set(0,0,0);ctl.enableDamping=true;ctl.dampingFactor=.08;ctl.minDistance=14;ctl.maxDistance=150;ctl.autoRotate=!still;ctl.autoRotateSpeed=.9;ctl.screenSpacePanning=true;ctl.update();
   let idle;
-  const resume=()=>{clearTimeout(idle);idle=setTimeout(()=>{ctl.autoRotate=!still},2500)};
+  const resume=()=>{clearTimeout(idle);idle=setTimeout(()=>{ctl.autoRotate=!still&&!scope},2500)};
   ctl.addEventListener('start',()=>{ctl.autoRotate=false;clearTimeout(idle)});
   ctl.addEventListener('end',resume);
   if(matchMedia('(pointer:coarse)').matches)$('hint').textContent='Un dedo gira · dos dedos acercan y mueven';
+  /* scope box de la interferencia */
+  R.localClippingEnabled=true;
+  const clash=new Set(),cm=M.objs.filter(o=>o.userData.clash);
+  for(const o of M.objs)if(cm.some(m=>m===o||(o.position.equals(m.position)&&o.scale.equals(m.scale))))clash.add(o);
+  const bl=new T.Vector3(17.4,FH+2.2,3.9),bh=new T.Vector3(22.1,FH+3.6,8.6);
+  const sbG=new T.BoxGeometry(bh.x-bl.x,bh.y-bl.y,bh.z-bl.z),sbP=bl.clone().add(bh).multiplyScalar(.5);
+  const sb=new T.Group();sb.position.copy(sbP);sb.visible=false;root.add(sb);
+  sb.add(new T.LineSegments(new T.EdgesGeometry(sbG),new T.LineBasicMaterial({color:0x2448ff})));
+  sb.add(new T.Mesh(sbG,new T.MeshBasicMaterial({color:0x2448ff,transparent:true,opacity:.06,depthWrite:false,side:T.DoubleSide})));
+  const wl=bl.clone().add(root.position),wh=bh.clone().add(root.position);
+  const planes=[new T.Plane(new T.Vector3(1,0,0),-wl.x),new T.Plane(new T.Vector3(-1,0,0),wh.x),new T.Plane(new T.Vector3(0,1,0),-wl.y),new T.Plane(new T.Vector3(0,-1,0),wh.y),new T.Plane(new T.Vector3(0,0,1),-wl.z),new T.Plane(new T.Vector3(0,0,-1),wh.z)];
+  const offs=on=>{const w=host.clientWidth,h=host.clientHeight;if(!on){cam.clearViewOffset();return}const mob=w<600;cam.setViewOffset(w,h,mob?0:w*.2,mob?h*.2:0,w,h)};
+  const note=$('cnote');let scope=false,goP=null,goT=null,saved=null;
+  const groups=[...Object.values(L3),...Object.values(G3)];
+  const enter=()=>{if(scope)return;scope=true;host.classList.add('scope');clearTimeout(idle);ctl.autoRotate=false;
+    saved={o:M.objs.map(o=>o.visible),g:groups.map(g=>g.visible)};
+    for(const g of groups)g.visible=true;
+    M.objs.forEach(o=>{o.visible=clash.has(o);if(clash.has(o)){o.material.clippingPlanes=planes;o.material.needsUpdate=true}});
+    sb.visible=true;ctl.minDistance=4;
+    const c=sbP.clone().add(root.position),mob=host.clientWidth<600;goT=c;goP=c.clone().add(new T.Vector3(7.6,1.9,6.4).multiplyScalar(mob?2.1:1.45));offs(true);
+    note.classList.add('on');note.setAttribute('aria-hidden','false');$('cclose').focus({preventScroll:true})};
+  const exit=()=>{if(!scope)return;scope=false;host.classList.remove('scope');
+    M.objs.forEach((o,i)=>{o.visible=saved.o[i];if(clash.has(o)){o.material.clippingPlanes=null;o.material.needsUpdate=true}});
+    groups.forEach((g,i)=>g.visible=saved.g[i]);
+    sb.visible=false;ctl.minDistance=14;offs(false);goT=new T.Vector3();goP=home.clone();
+    note.classList.remove('on');note.setAttribute('aria-hidden','true');lbl.focus({preventScroll:true});resume()};
+  lbl.addEventListener('click',enter);lbl.addEventListener('pointerenter',()=>{clearTimeout(idle);ctl.autoRotate=false});lbl.addEventListener('pointerleave',()=>{if(!scope)resume()});$('cclose').addEventListener('click',exit);
+  host.addEventListener('keydown',e=>{if(e.key==='Escape')exit()});
+  let pd=null;
+  R.domElement.addEventListener('pointerdown',e=>{pd=[e.clientX,e.clientY];goP=goT=null});
+  R.domElement.addEventListener('pointerup',e=>{if(!pd||scope||!mk.visible)return;if(Math.hypot(e.clientX-pd[0],e.clientY-pd[1])>6)return;
+    const r=R.domElement.getBoundingClientRect(),q=cp.clone();root.localToWorld(q);q.project(cam);
+    if(Math.hypot((q.x+1)/2*r.width-(e.clientX-r.left),(1-q.y)/2*r.height-(e.clientY-r.top))<30)enter()});
   let vis=true;const io3=new IntersectionObserver(es=>{vis=es[0].isIntersecting});io3.observe(host);
   const v=new T.Vector3();
-  const frame=t=>{requestAnimationFrame(frame);if(!vis)return;ctl.update();
+  const frame=t=>{requestAnimationFrame(frame);if(!vis)return;
+    if(goP){cam.position.lerp(goP,.08);ctl.target.lerp(goT,.08);if(cam.position.distanceTo(goP)<.05)goP=goT=null}
+    ctl.update();
     const s=1+((t/900)%1)*1.4;ring.scale.set(s,s,s);ring.material.opacity=1-((t/900)%1);ring.quaternion.copy(cam.quaternion);
-    const on=L3.mep.visible&&G3['CLI/INY'].visible;lbl.hidden=!on;mk.visible=ring.visible=on;
+    const on=!scope&&L3.mep.visible&&G3['CLI/INY'].visible;lbl.hidden=!on;mk.visible=ring.visible=on;
     R.render(sc,cam);
     if(on){v.copy(cp);root.localToWorld(v);v.project(cam);lbl.style.transform=`translate(${(v.x+1)/2*host.clientWidth}px,${(1-v.y)/2*host.clientHeight}px) translate(-50%,-150%)`}
   };
