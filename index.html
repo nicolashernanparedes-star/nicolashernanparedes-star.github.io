@@ -30,8 +30,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:0 max(5vw,16px);transition:background-color .7s}
 nav .in{display:flex;align-items:center;gap:12px;min-height:64px;flex-wrap:wrap}
 nav b{font:800 18px Archivo,sans-serif;font-stretch:112%;margin-right:auto;display:flex;align-items:center;gap:10px}
-nav b i{width:22px;height:22px;border:2.5px solid var(--blue);border-radius:4px;position:relative}
-nav b i::after{content:"";position:absolute;inset:4px;background:var(--blue);border-radius:1px}
+nav b .logo{width:30px;height:30px;flex:none;margin:-4px -2px -4px -4px}
 nav .scroll{display:flex;gap:2px}
 nav .scroll a{text-decoration:none;padding:10px 11px;font-weight:500;font-size:15px;color:var(--soft);border-radius:8px}
 nav .scroll a.on,nav .scroll a:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 7%,transparent)}
@@ -226,7 +225,7 @@ dialog a{color:#fff;font-size:14px;white-space:nowrap}
 <div id="prog" aria-hidden="true"></div>
 
 <nav aria-label="Principal"><div class="in">
-  <b><i></i>Nicolás Paredes</b>
+  <b><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 63 15.6 39.4A21 21 0 1 1 48.4 39.4Z" fill="var(--ink)"/><circle cx="32" cy="24" r="13.5" fill="var(--bg)"/><path d="M26.5 15.5h7.2c4.6 0 7.4 2.6 7.4 6.6s-2.8 6.6-7.4 6.6h-2.6v5h-4.6zm4.6 3.9v5.4h2.3c1.8 0 2.9-1 2.9-2.7s-1.1-2.7-2.9-2.7z" fill="var(--blue)"/></svg>Nicolás Paredes</b>
   <div class="scroll" id="nl">
     <a href="#historia">Modelo</a><a href="#proyecto">Proyecto</a><a href="#trabajos">Trabajos</a><a href="#elisa">Revit</a><a href="#trayectoria">Trayectoria</a><a href="#formacion">Formación</a><a href="#contacto">Contacto</a>
   </div>
